@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第二单元 - 创意编程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #45b7d1 0%, #96ceb4 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .lesson-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+        
+        .lesson-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .lesson-desc {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .activity-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .activity-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .drawing-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #canvas {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+        }
+        
+        .color-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .shape-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .shape-btn {
+            padding: 10px 20px;
+            background: #45b7d1;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        
+        .shape-btn:hover {
+            background: #3a9fc1;
+            transform: scale(1.05);
+        }
+        
+        .explanation {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .explanation h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        
+        .explanation p {
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2em;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: 0;
+                left: 0;
+                display: block;
+                width: fit-content;
+                margin: 0 auto 20px;
+            }
+            
+            #canvas {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">🏠 返回首页</a>
+        
+        <div class="header">
+            <div class="title">🎨 第二单元：创意编程</div>
+            <div class="subtitle">通过创意编程表达自己的想法</div>
+        </div>
+        
+        <div class="lesson-grid">
+            <div class="lesson-card" onclick="openLesson('lesson1')">
+                <div class="lesson-icon">🎯</div>
+                <div class="lesson-title">绘制图形</div>
+                <div class="lesson-desc">学习使用代码绘制简单的图形和图案</div>
+            </div>
+            
+            <div class="lesson-card" onclick="openLesson('lesson2')">
+                <div class="lesson-icon">✨</div>
+                <div class="lesson-title">动画制作</div>
+                <div class="lesson-desc">创建简单的动画效果，让图形动起来</div>
+            </div>
+            
+            <div class="lesson-card" onclick="openLesson('lesson3')">
+                <div class="lesson-icon">🎵</div>
+                <div class="lesson-title">音效与音乐</div>
+                <div class="lesson-desc">为作品添加音效和简单的音乐</div>
+            </div>
+            
+            <div class="lesson-card" onclick="openLesson('lesson4')">
+                <div class="lesson-icon">🎮</div>
+                <div class="lesson-title">互动游戏</div>
+                <div class="lesson-desc">制作简单的互动游戏，体验编程的乐趣</div>
+            </div>
+        </div>
+        
+        <div class="activity-section">
+            <div class="activity-title">🎨 互动练习：创意绘画</div>
+            <div class="drawing-area">
+                <canvas id="canvas" width="400" height="250"></canvas>
+            </div>
+            <div class="color-buttons">
+                <div class="color-btn" style="background: red;" onclick="selectColor('red')"></div>
+                <div class="color-btn" style="background: blue;" onclick="selectColor('blue')"></div>
+                <div class="color-btn" style="background: green;" onclick="selectColor('green')"></div>
+                <div class="color-btn" style="background: yellow;" onclick="selectColor('yellow')"></div>
+                <div class="color-btn" style="background: purple;" onclick="selectColor('purple')"></div>
+                <div class="color-btn" style="background: orange;" onclick="selectColor('orange')"></div>
+            </div>
+            <div class="shape-buttons">
+                <button class="shape-btn" onclick="drawCircle()">🔴 圆形</button>
+                <button class="shape-btn" onclick="drawSquare()">⬜ 正方形</button>
+                <button class="shape-btn" onclick="drawTriangle()">🔺 三角形</button>
+                <button class="shape-btn" onclick="clearCanvas()">🗑️ 清除</button>
+            </div>
+            <div class="explanation">
+                <h3>📖 编程小知识</h3>
+                <p>创意编程就是用代码来创造各种有趣的东西，比如绘画、动画和游戏。通过编程，我们可以让计算机按照我们的想法来创作。</p>
+                <p>在这个练习中，你可以选择不同的颜色和形状，在画布上创作自己的作品。这就是创意编程的魅力！</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>👨‍👩‍👧‍👦 家长可以鼓励孩子发挥创意</p>
+            <p>💡 让孩子尝试组合不同的形状和颜色</p>
+        </div>
+    </div>
+    
+    <script>
+        function openLesson(lesson) {
+            if (lesson === 'lesson1') {
+                alert('绘制图形是创意编程的基础，我们可以用代码画出各种形状！');
+                drawCircle();
+            } else if (lesson === 'lesson2') {
+                alert('动画制作可以让我们的图形动起来，就像看电影一样！');
+                // 这里可以添加简单的动画效果
+            } else if (lesson === 'lesson3') {
+                alert('音效与音乐可以让我们的作品更加生动有趣！');
+            } else if (lesson === 'lesson4') {
+                alert('互动游戏可以让我们的作品与用户交流，非常有趣！');
+            }
+        }
+        
+        let canvas = document.getElementById('canvas');
+        let ctx = canvas.getContext('2d');
+        let currentColor = 'red';
+        
+        function selectColor(color) {
+            currentColor = color;
+            alert(`已选择 ${color} 颜色`);
+        }
+        
+        function drawCircle() {
+            ctx.fillStyle = currentColor;
+            ctx.beginPath();
+            ctx.arc(200, 125, 50, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        function drawSquare() {
+            ctx.fillStyle = currentColor;
+            ctx.fillRect(150, 75, 100, 100);
+        }
+        
+        function drawTriangle() {
+            ctx.fillStyle = currentColor;
+            ctx.beginPath();
+            ctx.moveTo(200, 75);
+            ctx.lineTo(150, 175);
+            ctx.lineTo(250, 175);
+            ctx.closePath();
+            ctx.fill();
+        }
+        
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        // 添加卡片悬停效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.lesson-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

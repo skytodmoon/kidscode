@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第一单元 - 编程基础概念</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #4ecdc4 0%, #45b7d1 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .lesson-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+        
+        .lesson-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .lesson-desc {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .activity-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .activity-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .animation-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character {
+            width: 60px;
+            height: 60px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .command-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .cmd-btn {
+            padding: 10px 20px;
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        
+        .cmd-btn:hover {
+            background: #3dbfb8;
+            transform: scale(1.05);
+        }
+        
+        .explanation {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .explanation h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        
+        .explanation p {
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2em;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: 0;
+                left: 0;
+                display: block;
+                width: fit-content;
+                margin: 0 auto 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">🏠 返回首页</a>
+        
+        <div class="header">
+            <div class="title">🌟 第一单元：编程基础概念</div>
+            <div class="subtitle">通过动画和游戏学习编程的基本概念</div>
+        </div>
+        
+        <div class="lesson-grid">
+            <div class="lesson-card" onclick="openLesson('lesson1')">
+                <div class="lesson-icon">🤖</div>
+                <div class="lesson-title">什么是编程</div>
+                <div class="lesson-desc">通过动画故事了解编程的概念和作用</div>
+            </div>
+            
+            <div class="lesson-card" onclick="openLesson('lesson2')">
+                <div class="lesson-icon">📝</div>
+                <div class="lesson-title">指令与顺序</div>
+                <div class="lesson-desc">学习如何给计算机下达指令，以及指令的执行顺序</div>
+            </div>
+            
+            <div class="lesson-card" onclick="openLesson('lesson3')">
+                <div class="lesson-icon">🔄</div>
+                <div class="lesson-title">循环与重复</div>
+                <div class="lesson-desc">理解循环的概念，学习如何让计算机重复执行任务</div>
+            </div>
+            
+            <div class="lesson-card" onclick="openLesson('lesson4')">
+                <div class="lesson-icon">❓</div>
+                <div class="lesson-title">条件判断</div>
+                <div class="lesson-icon">❓</div>
+                <div class="lesson-desc">学习简单的条件判断，让计算机根据不同情况做出不同反应</div>
+            </div>
+        </div>
+        
+        <div class="activity-section">
+            <div class="activity-title">🎮 互动练习：指挥小机器人</div>
+            <div class="animation-demo">
+                <div class="character" id="character" style="left: 50%; top: 50%; transform: translate(-50%, -50%);"></div>
+            </div>
+            <div class="command-buttons">
+                <button class="cmd-btn" onclick="moveLeft()">⬅️ 向左移动</button>
+                <button class="cmd-btn" onclick="moveRight()">➡️ 向右移动</button>
+                <button class="cmd-btn" onclick="stop()">⏸️ 停止</button>
+                <button class="cmd-btn" onclick="reset()">🔄 重置</button>
+            </div>
+            <div class="explanation">
+                <h3>📖 编程小知识</h3>
+                <p>编程就是给计算机下达指令的过程。就像我们指挥小机器人一样，我们需要告诉计算机做什么，以及按照什么顺序去做。</p>
+                <p>在这个练习中，你可以通过点击按钮来指挥小机器人移动，这就是最基本的编程概念！</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>👨‍👩‍👧‍👦 家长可以和孩子一起完成这些练习</p>
+            <p>💡 鼓励孩子尝试不同的指令组合</p>
+        </div>
+    </div>
+    
+    <script>
+        function openLesson(lesson) {
+            if (lesson === 'lesson1') {
+                alert('编程就是给计算机下达指令的过程，就像我们指挥小机器人一样！');
+            } else if (lesson === 'lesson2') {
+                alert('指令需要按照顺序执行，就像我们按照步骤完成任务一样！');
+            } else if (lesson === 'lesson3') {
+                alert('循环可以让计算机重复执行任务，就像我们每天刷牙洗脸一样！');
+            } else if (lesson === 'lesson4') {
+                alert('条件判断可以让计算机根据不同情况做出不同反应，就像我们根据天气决定穿什么衣服一样！');
+            }
+        }
+        
+        let character = document.getElementById('character');
+        let animationId;
+        let currentPosition = 0;
+        
+        function moveLeft() {
+            stop();
+            animationId = setInterval(() => {
+                currentPosition -= 5;
+                character.style.transform = `translate(-50%, -50%) translateX(${currentPosition}px)`;
+                if (currentPosition < -150) currentPosition = 150;
+            }, 50);
+        }
+        
+        function moveRight() {
+            stop();
+            animationId = setInterval(() => {
+                currentPosition += 5;
+                character.style.transform = `translate(-50%, -50%) translateX(${currentPosition}px)`;
+                if (currentPosition > 150) currentPosition = -150;
+            }, 50);
+        }
+        
+        function stop() {
+            if (animationId) {
+                clearInterval(animationId);
+                animationId = null;
+            }
+        }
+        
+        function reset() {
+            stop();
+            currentPosition = 0;
+            character.style.transform = 'translate(-50%, -50%)';
+        }
+        
+        // 添加卡片悬停效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.lesson-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
